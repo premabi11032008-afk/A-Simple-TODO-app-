@@ -16,8 +16,7 @@ const add_new_todo = async (req, res ) => {
         const title = req.body?.title;
         if ( !title || !title.trim() ) {return res.status(400).json( { success :false , error : "Required a title"} ) }
         
-        const newTodo = await todo.create({title : title, user : req.userId}
-        );
+        const newTodo = await todo.create({title : title, user : req.userId});
         res.status(201).json({success : true, message : "Todo Created", document : newTodo})        
     }
     catch(err){
